@@ -11,7 +11,7 @@ describe("payment settings", () => {
   it("loads subscription, callback, and personal coaching amounts from the public payment settings endpoint", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
       ok: true,
-      json: async () => ({ subscription_amount: 499900, callback_amount: 49900, personal_coaching_amount: 2199900, currency: "INR" }),
+      json: async () => ({ subscription_amount: 499900, callback_amount: 49900, personal_coaching_amount: 2199900, personal_coaching_session_count: 9, currency: "INR" }),
     }));
 
     const { result } = renderHook(() => usePaymentSettings());
@@ -20,6 +20,7 @@ describe("payment settings", () => {
       subscriptionAmount: 499900,
       callbackAmount: 49900,
       personalCoachingAmount: 2199900,
+      personalCoachingSessionCount: 9,
       currency: "INR",
     }));
     expect(fetch).toHaveBeenCalledWith(
@@ -37,6 +38,6 @@ describe("payment settings", () => {
     const { result } = renderHook(() => usePaymentSettings());
 
     await waitFor(() => expect(fetch).toHaveBeenCalled());
-    expect(result.current).toEqual({ subscriptionAmount: null, callbackAmount: null, personalCoachingAmount: null, currency: "INR" });
+    expect(result.current).toEqual({ subscriptionAmount: null, callbackAmount: null, personalCoachingAmount: null, personalCoachingSessionCount: null, currency: "INR" });
   });
 });

@@ -7,6 +7,7 @@ type Props = {
   amount: number | null;
   callbackAmount: number | null;
   personalCoachingAmount: number | null;
+  personalCoachingSessionCount?: number | null;
   loading: boolean;
   message: string;
   onCheckoutClick: () => void;
@@ -22,7 +23,7 @@ const digitalToolkit = [
   { title: "Stakeholder Management, Personal Branding & Networking Tools", description: "Tools to help you build relationships, communicate your contributions and strengthen your professional presence." },
   { title: "Awareness Videos", description: "Understand what it takes to get seen, believed and backed for your next promotion." },
   { title: "AI Coach", description: "Get guidance as you work through your promotion strategy." },
-  { title: "Accountability Partner", description: "Stay focused and keep moving towards your goals." },
+  { title: "Guided Action Planning", description: "Turn your insights into a practical plan you can execute independently." },
 ];
 
 const coachingTopics = [
@@ -36,6 +37,7 @@ export default function PromotionArchitectCheckout({
   amount,
   callbackAmount,
   personalCoachingAmount,
+  personalCoachingSessionCount = 7,
   loading,
   message,
   onCheckoutClick,
@@ -134,7 +136,7 @@ export default function PromotionArchitectCheckout({
               <ul className={styles.topicList}>
                 {coachingTopics.map((topic) => <li key={topic.title}><div><strong>{topic.title}</strong><p>{topic.description}</p></div></li>)}
                 <li className={styles.coachingPriceDetail}>
-                  <div><strong>Complete 1:1 personal coaching programme</strong><p>7 personalised coaching sessions with your Personal Corporate Strategist.</p></div>
+                  <div><strong>Complete 1:1 personal coaching programme</strong><p>{personalCoachingSessionCount || "A configured programme of"} personalised coaching sessions with your Personal Corporate Strategist, plus full digital programme access.</p></div>
                   <div className={styles.coachingPrice}><del>₹50,000</del><strong>{personalCoachingPrice}</strong><small>One-time payment</small></div>
                 </li>
               </ul>

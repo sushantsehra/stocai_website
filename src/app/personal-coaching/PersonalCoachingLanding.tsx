@@ -54,7 +54,7 @@ const readJson = async (response: Response) =>
   response.json().catch(() => ({})) as Promise<JsonRecord>;
 
 export default function PersonalCoachingLanding() {
-  const { personalCoachingAmount, currency } = usePaymentSettings();
+  const { personalCoachingAmount, personalCoachingSessionCount, currency } = usePaymentSettings();
   const checkoutAvailable = Boolean(personalCoachingAmount && personalCoachingAmount > 0);
   const priceLabel = checkoutAvailable
     ? formatSubscriptionAmount(personalCoachingAmount as number)
@@ -131,6 +131,10 @@ export default function PersonalCoachingLanding() {
           phone: `+91${form.phone.trim()}`,
           reference_id: referenceId,
           offer_code: PERSONAL_COACHING_OFFER_CODE,
+          acquisition_source: (() => {
+            const value = new URLSearchParams(window.location.search).get("source") || "website_direct";
+            return /^[a-zA-Z0-9_-]{1,64}$/.test(value) ? value : "website_direct";
+          })(),
         }),
       });
       const order = await readJson(orderResponse);
@@ -228,7 +232,7 @@ export default function PersonalCoachingLanding() {
           </div>
           <div className={styles.included}>
             <h2>What’s included</h2>
-            <div className={styles.sessions}><strong>7<small>sessions</small></strong><p><b>7 personalised 1:1 coaching sessions</b><span>With your Personal Corporate Strategist</span></p></div>
+            <div className={styles.sessions}><strong>{personalCoachingSessionCount || "—"}<small>sessions</small></strong><p><b>{personalCoachingSessionCount ? `${personalCoachingSessionCount} personalised 1:1 coaching sessions` : "A personalised 1:1 coaching programme"}</b><span>With your Personal Corporate Strategist, plus full digital programme access</span></p></div>
             <ul>{inclusions.map((item) => <li key={item}><Check aria-hidden="true" />{item}</li>)}</ul>
             <PrimaryButton disabled={!checkoutAvailable} onClick={() => openForm("personal_coaching_offer")} />
             <SecureNote priceLabel={priceLabel} />
