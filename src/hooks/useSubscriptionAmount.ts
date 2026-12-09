@@ -14,6 +14,7 @@ export type PaymentSettings = {
   subscriptionAmount: number | null;
   callbackAmount: number | null;
   personalCoachingAmount: number | null;
+  personalCoachingSessionCount: number | null;
   currency: string;
 };
 
@@ -21,12 +22,18 @@ const emptySettings: PaymentSettings = {
   subscriptionAmount: null,
   callbackAmount: null,
   personalCoachingAmount: null,
+  personalCoachingSessionCount: null,
   currency: "INR",
 };
 
 const positiveAmount = (value: unknown) => {
   const amount = Number(value);
   return Number.isFinite(amount) && amount > 0 ? amount : null;
+};
+
+const positiveInteger = (value: unknown) => {
+  const number = Number(value);
+  return Number.isInteger(number) && number > 0 ? number : null;
 };
 
 export const usePaymentSettings = (enabled = true) => {
@@ -43,6 +50,7 @@ export const usePaymentSettings = (enabled = true) => {
           subscriptionAmount: positiveAmount(data?.subscription_amount),
           callbackAmount: positiveAmount(data?.callback_amount),
           personalCoachingAmount: positiveAmount(data?.personal_coaching_amount),
+          personalCoachingSessionCount: positiveInteger(data?.personal_coaching_session_count),
           currency: typeof data?.currency === "string" && data.currency ? data.currency : "INR",
         } : emptySettings);
       })

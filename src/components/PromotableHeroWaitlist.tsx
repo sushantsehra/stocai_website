@@ -88,7 +88,7 @@ const PromotableHeroWaitlist: React.FC<HeroWaitlistProps> = ({
   const [discountCode, setDiscountCode] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
-  const { subscriptionAmount, callbackAmount, personalCoachingAmount } = usePaymentSettings(isOpen);
+  const { subscriptionAmount, callbackAmount, personalCoachingAmount, personalCoachingSessionCount } = usePaymentSettings(isOpen);
   const {
     status: callbackStatus,
     message: callbackMessage,
@@ -432,6 +432,7 @@ const PromotableHeroWaitlist: React.FC<HeroWaitlistProps> = ({
     amount={subscriptionAmount}
     callbackAmount={callbackAmount}
     personalCoachingAmount={personalCoachingAmount}
+    personalCoachingSessionCount={personalCoachingSessionCount}
     loading={status === "loading"}
     message={message}
     onCheckoutClick={() => { trackCtaClick({ location: "checkout_page", label: "GET PROMOTION ARCHITECT", source }); void handleSubmit(); }}
@@ -476,6 +477,7 @@ const PromotableHeroWaitlist: React.FC<HeroWaitlistProps> = ({
             amount={subscriptionAmount}
             callbackAmount={callbackAmount}
             personalCoachingAmount={personalCoachingAmount}
+            personalCoachingSessionCount={personalCoachingSessionCount}
             loading={status === "loading"}
             message={message}
             onCheckoutClick={() => { trackCtaClick({ location: "checkout_modal", label: "GET PROMOTION ARCHITECT", source }); void handleSubmit(); }}
